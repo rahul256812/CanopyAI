@@ -45,3 +45,8 @@ data/
 
 # Logs
 *.log
+
+# Generated plots
+*.png
+*.jpg
+*.jpeg

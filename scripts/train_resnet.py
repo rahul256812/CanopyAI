@@ -13,7 +13,7 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 
 # Add model directory to path
-sys.path.append('/Users/rahul/Desktop/FINAL/model')
+sys.path.append(os.path.join(os.path.dirname(__file__), '..', 'model'))
 from resnet import ResNet18_27Channels, FocalLoss
 
 class ForestDataset(Dataset):

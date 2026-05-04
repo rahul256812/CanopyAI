@@ -11,7 +11,7 @@ from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_sc
 from sklearn.model_selection import KFold
 
 # Add model directory to path
-sys.path.append('/Users/rahul/Desktop/FINAL copy 3/model')
+sys.path.append(os.path.join(os.path.dirname(__file__), '..', 'model'))
 from cnn import ResearchCNN, FocalLoss
 
 class ForestDataset(Dataset):

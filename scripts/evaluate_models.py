@@ -11,7 +11,7 @@ from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_sc
 import glob
 
 # Add model directory to path
-sys.path.append('/Users/rahul/Desktop/FINAL copy 3/model')
+sys.path.append(os.path.join(os.path.dirname(__file__), '..', 'model'))
 from cnn import ResearchCNN
 from resnet import ResNet18_27Channels
 
@@ -147,7 +147,7 @@ def main():
     print(f"Using device: {device}\n")
     
     # Find all .pth files
-    pth_files = glob.glob("*.pth")
+    pth_files = glob.glob(os.path.join(os.path.dirname(__file__), '..', 'models', '*.pth'))
     
     results = []
     

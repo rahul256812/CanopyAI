@@ -10,8 +10,8 @@ import numpy as np
 from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score, confusion_matrix
 
 # Add model directory to path
-sys.path.append('/Users/rahul/Desktop/FINAL copy 3/model')
-from cnn import ResearchCNN, FocalLoss
+sys.path.append(os.path.join(os.path.dirname(__file__), '..', 'model'))
+from resnet import ResNet18_27Channels, FocalLoss
 
 class ForestDataset(Dataset):
     def __init__(self, folder, mode="train"):
@@ -105,7 +105,7 @@ def main():
     print(f"Using device: {device}")
     
     # Initialize model
-    model = ResearchCNN(in_channels=27).to(device)
+    model = ResNet18_27Channels(in_channels=27).to(device)
     criterion = FocalLoss(alpha=0.25, gamma=2.0)
     optimizer = torch.optim.AdamW(model.parameters(), lr=0.0005, weight_decay=0.01)
     scheduler = torch.optim.lr_scheduler.CosineAnnealingWarmRestarts(optimizer, T_0=10, T_mult=2, eta_min=1e-6)
@@ -116,7 +116,7 @@ def main():
     patience_counter = 0
     
     print(f"\n{'='*50}")
-    print("Training Final CNN Model on Full Dataset")
+    print("Training Final ResNet Model on Full Dataset")
     print(f"{'='*50}\n")
     
     for epoch in range(num_epochs):
@@ -142,7 +142,7 @@ def main():
         if total_loss < best_loss:
             best_loss = total_loss
             patience_counter = 0
-            torch.save(model.state_dict(), 'final_cnn_model.pth')
+            torch.save(model.state_dict(), os.path.join(os.path.dirname(__file__), '..', 'models', 'final_resnet_model.pth'))
             print(f"Epoch {epoch+1}/{num_epochs}, Loss: {total_loss:.4f}, LR: {scheduler.get_last_lr()[0]:.6f} - Model saved")
         else:
             patience_counter += 1
@@ -155,7 +155,7 @@ def main():
     print(f"\n{'='*50}")
     print("Training Complete")
     print(f"Best Loss: {best_loss:.4f}")
-    print(f"Final model saved as: final_cnn_model.pth")
+    print(f"Final model saved as: models/final_resnet_model.pth")
     print(f"{'='*50}")
 
 if __name__ == "__main__":
